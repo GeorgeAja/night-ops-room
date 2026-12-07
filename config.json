@@ -1,0 +1,33 @@
+{
+  "agents": {
+    "titan": {
+      "label": "Titan",
+      "role": "Orchestrator",
+      "port": 9900,
+      "url": "http://127.0.0.1:9900",
+      "accent": "#8B7BFF"
+    },
+    "viper": {
+      "label": "Viper",
+      "role": "Security",
+      "port": 9901,
+      "url": "http://127.0.0.1:9901",
+      "accent": "#A8E85C"
+    },
+    "recon": {
+      "label": "Recon",
+      "role": "Sub-agent",
+      "port": 9902,
+      "url": "http://127.0.0.1:9902",
+      "accent": "#7FD3E8"
+    },
+    "review": {
+      "label": "Review",
+      "role": "Sub-agent",
+      "port": 9903,
+      "url": "http://127.0.0.1:9903",
+      "accent": "#FFB871"
+    }
+  },
+  "server": { "port": 7788 }
+}

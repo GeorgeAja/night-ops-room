@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Night Ops Room — Titan &amp; Viper</title>
+<meta name="description" content="Ruang kerja malam tempat Titan dan Viper hadir: bekerja saat online, tidur saat offline." />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">
+      <b>NIGHT OPS</b>
+      <em>Ruang kerja Titan &amp; Viper</em>
+    </span>
+  </div>
+
+  <div class="topbar-right">
+    <span class="clock" id="clock" aria-label="Waktu lokal">--:--:--</span>
+    <button class="toggle" id="btnRain" type="button" aria-pressed="false">Hujan</button>
+    <button class="toggle" id="btnMotion" type="button" aria-pressed="true">Animasi</button>
+    <span class="pill" id="connPill" data-kind="unknown">MENGHUBUNGKAN</span>
+  </div>
+</header>
+
+<main class="stage-wrap">
+  <svg id="stage" viewBox="0 0 1340 830" preserveAspectRatio="xMidYMid meet"
+       role="img" aria-label="Ruangan kantor malam isometrik berisi meja kerja dan kasur untuk dua agent">
+  </svg>
+
+  <div class="legend" id="legend">
+    <span><i class="dot online" aria-hidden="true"></i>Bekerja</span>
+    <span><i class="dot offline" aria-hidden="true"></i>Tidur</span>
+    <span><i class="dot unknown" aria-hidden="true"></i>Tidak diketahui</span>
+  </div>
+</main>
+
+<footer class="strip">
+  <div class="roster">
+    <button class="nameplate" id="np-titan" data-agent="titan" type="button">
+      <span class="np-name">Titan</span>
+      <span class="np-role">Orchestrator</span>
+      <span class="np-state"><i class="dot" aria-hidden="true"></i><span class="np-text" id="state-titan">Menghubungkan…</span></span>
+    </button>
+
+    <button class="nameplate" id="np-viper" data-agent="viper" type="button">
+      <span class="np-name">Viper</span>
+      <span class="np-role">Security</span>
+      <span class="np-state"><i class="dot" aria-hidden="true"></i><span class="np-text" id="state-viper">Menghubungkan…</span></span>
+    </button>
+  </div>
+
+  <div class="strip-right">
+    <span id="connNote">Membaca endpoint A2A lokal…</span>
+    <span class="hint"><kbd>Tab</kbd> pilih agent · <kbd>Enter</kbd> buka detail · <kbd>Esc</kbd> tutup</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="panel" id="panel" aria-hidden="true" aria-labelledby="panelName" role="dialog">
+  <div class="panel-head">
+    <div>
+      <h2 id="panelName">—</h2>
+      <p id="panelRole">—</p>
+    </div>
+    <button class="close" id="panelClose" type="button" aria-label="Tutup detail">✕</button>
+  </div>
+
+  <p class="panel-status" id="panelStatus">—</p>
+
+  <dl class="rows" id="panelRows">
+    <div><dt>HTTP</dt><dd id="rowHttp">—</dd></div>
+    <div><dt>Latensi</dt><dd id="rowLatency">—</dd></div>
+    <div><dt>Versi</dt><dd id="rowVersion">—</dd></div>
+    <div><dt>Uptime sesi</dt><dd id="rowUptime">—</dd></div>
+    <div><dt>Terakhir aktif</dt><dd id="rowLast">—</dd></div>
+    <div><dt>Endpoint</dt><dd id="rowEndpoint" class="mono">—</dd></div>
+  </dl>
+
+  <div class="chips" id="panelCaps" aria-label="Kapabilitas agent"></div>
+
+  <section class="override">
+    <h3>Status manual</h3>
+    <div class="seg" id="segOverride" role="group" aria-label="Paksa status agent">
+      <button type="button" data-mode="auto" class="on">Otomatis</button>
+      <button type="button" data-mode="online">Paksa bekerja</button>
+      <button type="button" data-mode="offline">Paksa tidur</button>
+    </div>
+    <p class="note" id="overrideNote">Status mengikuti endpoint A2A.</p>
+  </section>
+
+  <section class="log">
+    <h3>Riwayat</h3>
+    <ol id="panelLog"></ol>
+  </section>
+</aside>
+
+<p class="sr-only" id="live" aria-live="polite" aria-atomic="true"></p>
+
+<script src="assets/iso.js"></script>
+<script src="assets/scene.js"></script>
+<script src="assets/agents.js"></script>
+<script src="assets/presence.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
